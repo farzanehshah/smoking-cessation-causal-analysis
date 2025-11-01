@@ -155,36 +155,6 @@ This effect is:
 
 ---
 
-## Project Structure
-
-```
-smoking-cessation-causal-analysis/
-├── README.md                          # Project documentation (this file)
-├── LICENSE                            # MIT License
-├── requirements.txt                   # Python dependencies
-├── .gitignore                        # Git ignore rules
-│
-├── data/
-│   ├── raw/                          # Original NHEFS data (not tracked)
-│   ├── processed/                    # Cleaned analysis dataset
-│   └── data_sources.md               # Data provenance and links
-│
-├── notebooks/
-│   ├── 01-data-exploration.ipynb     # EDA and data understanding
-│   └── 02-causal-analysis.ipynb      # PSM implementation and results
-│
-├── src/
-│   ├── __init__.py                   # Package initialization
-│   ├── psm_functions.py              # Reusable PSM utilities
-│   └── visualization.py              # Plotting functions
-│
-└── results/
-    ├── figures/                      # Publication-quality plots
-    └── tables/                       # Results tables
-```
-
----
-
 ## How to Reproduce This Analysis
 
 ### 1. Clone Repository
@@ -212,16 +182,12 @@ pip install -r requirements.txt
 
 ### 3. Run Notebooks
 
-Execute notebooks in order:
-
 ```bash
 jupyter notebook
 ```
 
 1. **01-data-exploration.ipynb** - Dataset exploration and cleaning
 2. **02-causal-analysis.ipynb** - PSM implementation and treatment effect estimation
-
-**Expected Runtime:** ~5-10 minutes total
 
 ---
 
@@ -339,17 +305,5 @@ jupyter notebook
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
 ---
-
-## Acknowledgments
-
-- Harvard School of Public Health for making NHEFS data publicly available
-- Miguel Hernán and James Robins for their excellent textbook on causal inference
-- The open-source Python community for excellent statistical computing tools
-
----
-
-## Questions or Feedback?
-
-Feel free to open an issue or reach out directly. This project was created as a portfolio demonstration of causal inference skills in health economics.
 
 **Keywords:** Causal Inference, Propensity Score Matching, Health Economics, Observational Studies, Smoking Cessation, Weight Gain, Python, Data Science
