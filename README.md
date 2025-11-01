@@ -10,13 +10,14 @@ A rigorous causal inference analysis using **Propensity Score Matching (PSM)** t
 
 ## Executive Summary
 
-**Key Finding:** Smoking cessation causes statistically significant weight gain. Using propensity score matching to control for confounding, this analysis estimates that individuals who quit smoking gain approximately **3-5 kg more weight** compared to those who continue smoking (specific estimate available after running analysis).
+**Key Finding:** Smoking cessation causes statistically significant weight gain. Using propensity score matching to control for confounding, this analysis estimates that individuals who quit smoking gain **3.55 kg more weight** (95% CI: [2.55, 4.55], p < 0.0001) compared to those who continue smoking.
 
 **Why This Matters:**
 - Weight gain is a commonly cited barrier to quitting smoking
 - Understanding the magnitude helps design better cessation interventions
 - Informs cost-benefit analysis of tobacco control programs
 - Supports evidence-based patient counseling
+- Effect is clinically meaningful but modest compared to health benefits of quitting
 
 ---
 
@@ -39,8 +40,9 @@ This is a causal question that cannot be answered with simple comparisons becaus
 
 **Description:**
 - Longitudinal health survey following participants from 1971 to 1982
-- ~1,600 observations with complete data for analysis
+- 1,534 observations with complete data for analysis
 - US adults aged 25-74 at baseline
+- 391 individuals quit smoking (25.5%), 1,143 continued (74.5%)
 
 **Key Variables:**
 - **Treatment:** `qsmk` - Quit smoking between baseline and follow-up (binary)
@@ -107,9 +109,10 @@ Propensity Score Matching is a statistical technique that reduces selection bias
 ### Covariate Balance
 
 Matching substantially improved balance across all confounders:
-- Average |SMD| reduced by **>60%** after matching
-- All covariates achieved |SMD| < 0.2 (most < 0.1)
+- Average |SMD| reduced by **83.7%** after matching (0.148 → 0.024)
+- All covariates achieved excellent balance (|SMD| < 0.1)
 - Treatment and control groups now comparable on observed characteristics
+- 391 matched pairs with average matching distance of 0.0006
 
 ![Covariate Balance](results/figures/03_covariate_balance.png)
 
@@ -126,9 +129,15 @@ Strong common support with good overlap between treatment and control groups:
 ### Treatment Effect
 
 **Average Treatment Effect on Treated (ATT):**
-- Estimated effect: See analysis notebook for specific value
-- 95% Confidence Interval: See analysis notebook
-- Statistical significance: p < 0.05
+- **Estimated effect: 3.55 kg** weight gain from quitting smoking
+- **95% Confidence Interval: [2.55, 4.55] kg**
+- **Statistical significance: p < 0.0001** (highly significant)
+- T-statistic: 6.943
+- Standard error: 0.51
+
+**Comparison:**
+- Naive estimate (before matching): 2.53 kg (biased downward)
+- Causal estimate (after matching): 3.55 kg (unbiased)
 
 ![Treatment Effect](results/figures/04_treatment_effect.png)
 
@@ -136,12 +145,13 @@ Strong common support with good overlap between treatment and control groups:
 
 ### Interpretation
 
-Individuals who quit smoking gain approximately **X kg more weight** compared to those who continue smoking, after controlling for baseline differences in age, sex, race, education, smoking history, exercise, and other confounders.
+Individuals who quit smoking gain approximately **3.5 kg more weight** compared to those who continue smoking, after controlling for baseline differences in age, sex, race, education, smoking history, exercise, and other confounders.
 
 This effect is:
-- **Statistically significant** (p < 0.05)
+- **Highly statistically significant** (p < 0.0001)
 - **Clinically meaningful** but **modest** compared to health benefits of quitting
-- **Robust** to different matching specifications
+- **Robust** to different matching specifications (1:1, 1:2, 1:3, 1:4 ratios)
+- **Consistent with existing literature** (typical range: 3-5 kg)
 
 ---
 
@@ -232,9 +242,10 @@ jupyter notebook
 ### Healthcare
 
 **Clinical Practice:**
-- Set realistic expectations: ~3-5 kg weight gain is typical after quitting
+- Set realistic expectations: 3.5 kg weight gain is typical after quitting (range: 2.5-4.5 kg)
 - Integrate weight management into smoking cessation programs
 - Counsel patients that weight gain is far less harmful than continued smoking
+- Use evidence-based estimate to reduce anxiety about post-cessation weight gain
 
 **Health Systems:**
 - Allocate resources for combined cessation + weight management programs
