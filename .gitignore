@@ -1,0 +1,25 @@
+# Data files (raw data can be large)
+data/raw/*.csv
+data/raw/*.dta
+data/raw/*.sas7bdat
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Environment
+.env
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
